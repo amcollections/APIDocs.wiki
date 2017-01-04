@@ -193,6 +193,8 @@ By default, a search will only return the top 10 results, you can use ```size```
 Beware of paging too deep or requesting too many results at once. Results are sorted before being returned and large requests may results in a timeout error.
 
 
+#Nested Queries
+
 
 
 
