@@ -159,10 +159,11 @@ Matching Fields
 
 # Faceted Search
 Elasticsearch has functionality called aggregations, which allow you to generate sophisticated analytics over the data.
+Agrregations can be run over all the available fields. We are setting the `size`to zero. We don’t care about the search results themselves and returning zero hits speeds up the query.
 
 ```
 {
-  "size":0 
+  "size":0, 
   "aggs": {
     "Format": {
       "terms": { "field": "dc_format" }
@@ -174,7 +175,7 @@ Or the most common surname:
 
 ```
 {
-   "size":0  
+   "size":0,  
    "aggs": {
     "FamilyName": {
       "terms": { "field": "familyName" }
@@ -183,8 +184,48 @@ Or the most common surname:
 }
 ```
 
+#Complex Facets
+```
+{
+   "size" : 0,
+   "aggs": {
+      "sales": {
+         "date_histogram": {
+            "field": "lastModifiedOn",
+            "interval": "day", 
+            "format": "yyyy-MM-dd" 
+         }
+      }
+   }
+}
+```
+
 
 #Searching for date range
+
+#Facets over a Date Field
+
+```
+{
+  "size" : 0,
+  "aggs": {
+    "accession date": { 
+      "nested": {
+        "path": "period"
+      },
+      "aggs": {
+        "by_month": {
+          "date_histogram": { 
+            "field":    "period.accession.end",
+            "interval": "month",
+            "format":   "yyyy-MM"
+          }	
+        }
+      }
+   }
+}
+}
+```
 
 #Geographical Bounding Box Search
 
