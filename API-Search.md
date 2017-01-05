@@ -162,6 +162,7 @@ Elasticsearch has functionality called aggregations, which allow you to generate
 
 ```
 {
+  "size":0 
   "aggs": {
     "Format": {
       "terms": { "field": "dc_format" }
@@ -169,11 +170,12 @@ Elasticsearch has functionality called aggregations, which allow you to generate
   }
 }
 ```
-Or the most common surname in Cenotaph
+Or the most common surname:
 
 ```
 {
-  "aggs": {
+   "size":0  
+   "aggs": {
     "FamilyName": {
       "terms": { "field": "familyName" }
     }
