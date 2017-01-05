@@ -1,15 +1,3 @@
-# How to find a record if you know the ID.
-
-We simply execute an HTTP GET request and specify the address of the record — the collections area, object or library sub-collection, and the ID of the record. Using those three pieces of information, we can return the original JSON document:
-
-	humanhistory/object/{ID}  
-	naturalsciences/object/{ID}  
-	library/photography/{ID}  
-	library/manuscriptsandarchives/{ID}  
-	library/paintinganddrawings/{ID}  
-	library/catalogq40/{ID}  
-	library/ephemera/{ID} 
-
 # The Empty Search
 The most basic form of the search API is the empty search, which doesn’t specify any query but simply returns all records:
 
@@ -38,7 +26,48 @@ We use the same _search endpoint in the path, and we add the query itself in the
 #what other fields can be searched in this simple way?
 
 `http://api.aucklandmuseum.com/search/collectionsonline/_search?q=dc_description:dog`
+`http://api.aucklandmuseum.com/search/collectionsonline/_search?q=culturalOrigin:samoan`
 
+
+|field|usage|example|
+|---|---|---|
+|`dc_contributor`| |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=dc_contributor:Robin Morrison| 
+|`dc_date`| Searches the Text date fields - for complex date searches see below |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=dc_date:1985|
+|`dc_description`| |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=dc_description:dog| 
+|`dc_identifier`| If you know the museums identification number for the object |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=dc_identifier:2008.30.1|
+|`dc_format`|  |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=dc_format:film|
+|`dc_place`|  |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=dc_place:auckland|
+|`dc_title`|  |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=dc_title:ice axe|
+|`department`|  |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=department:Botany|
+|`culturalOrigin`|  |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=culturalOrigin:samoan|
+|`documentType`| |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=documentType:serial| 
+|`gender`| Used in Person dataset and Natural Science Specimens |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=gender:male|
+|`geoSubject`|  |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=geoSubject:Hawke's Bay|
+|`kindOfSpecimen`|  |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=kindOfSpecimen:bones|
+|`localityDescription`|  |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=localityDescription:browns bay|
+|`notes`| Free text additional notes |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=notes:Auckland|
+|`subjectCategory`| Used in the History Collection |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=subjectCategory:war|
+|`subjectStatus`| Library Of Congress Subject Headings used in Documentary Heritage Collections  |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=subjectStatus:Sheep|
+|`collection`|  |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=collection:Melanesian Mission|
+|`content`| |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=content:|
+|`language`| |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=language:samoan|
+|`keyword`|  |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=keyword:Auckland|
+|`responsibility`|  |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=responsibility:edmund hillary|
+|`copyright`| |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=copyright:CC BY|
+
+
+# How to find a record if you know the ID.
+
+We simply execute an HTTP GET request and specify the address of the record — the collections area, object or library sub-collection, and the ID of the record. Using those three pieces of information, we can return the original JSON document:
+
+```	humanhistory/object/{ID}  
+	naturalsciences/object/{ID}  
+	library/photography/{ID}  
+	library/manuscriptsandarchives/{ID}  
+	library/paintinganddrawings/{ID}  
+	library/catalogq40/{ID}  
+	library/ephemera/{ID} 
+```
 
 #Full text search over a single field
 Lets try searching just the free text field "dc_description" for references to the Victoria Cross. 
