@@ -1,5 +1,5 @@
 # The Empty Search
-The most basic form of the search API is the empty search, which doesn’t specify any query but simply returns all records:
+The most basic form of search API is the empty search, which doesn’t specify any query but simply returns all records:
 
 http://api.aucklandmuseum.com/search/collectionsonline/_search  
 
@@ -18,20 +18,16 @@ By default, a search will return the top 10 results.
 
 # Search a keyword
 
-Next, let’s try searching for employees who have “Smith” in their last name. To do this, we’ll use a lightweight search method that is easy to use. This method is often referred to as a query-string search, since we pass the search as a URL query-string parameter.  
-We use the same _search endpoint in the path, and we add the query itself in the ```q=``` parameter. 
+Next, let’s try searching the all text fields for the word "cat". To do this, we’ll use a lightweight search method that is easy to use. This method is often referred to as a query-string search, since we pass the search as a URL query-string parameter.  
+We use the same `_search` endpoint in the path, and we add the query itself in the ```q=``` parameter. 
 
 `http://api.aucklandmuseum.com/search/collectionsonline/_search?q=cat`
 
-#what other fields can be searched in this simple way?
-
-`http://api.aucklandmuseum.com/search/collectionsonline/_search?q=dc_description:dog`
-`http://api.aucklandmuseum.com/search/collectionsonline/_search?q=culturalOrigin:samoan`
-
+#Fields available for query-string searches
 
 |field|usage|example|
 |---|---|---|
-|`dc_contributor`| |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=dc_contributor:Robin Morrison| 
+|`dc_contributor`| |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=dc_contributor:Robin+Morrison| 
 |`dc_date`| Searches the Text date fields - for complex date searches see below |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=dc_date:1985|
 |`dc_description`| |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=dc_description:dog| 
 |`dc_identifier`| If you know the museums identification number for the object |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=dc_identifier:2008.30.1|
@@ -58,7 +54,9 @@ We use the same _search endpoint in the path, and we add the query itself in the
 
 # How to find a record if you know the ID.
 
-We simply execute an HTTP GET request and specify the address of the record — the collections area, object or library sub-collection, and the ID of the record. Using those three pieces of information, we can return the original JSON document:
+We can specify the address of the record — the collections area, object or library sub-collection, and the ID of the record. Using those three pieces of information, we can return the original JSON document:
+
+eg. http://api.aucklandmuseum.com/id/library/ephemera/13270 
 
 ```	humanhistory/object/{ID}  
 	naturalsciences/object/{ID}  
@@ -69,14 +67,15 @@ We simply execute an HTTP GET request and specify the address of the record — 
 	library/ephemera/{ID} 
 ```
 
-#Full text search over a single field
+#Full text search over a multiple field
 Lets try searching just the free text field "dc_description" for references to the Victoria Cross. 
 
 ```
 {
     "query" : {
         "match" : {
-            "dc_description" : "Victoria Cross"
+            "dc_description" : "Victoria Cross",
+     
         }
     }
 }
@@ -226,6 +225,10 @@ Or the most common surname:
 }
 }
 ```
+
+This query doesn't include any months with 0 results - if you require this data (for creating graphs etc) then the following parameters can be added
+
+
 
 #Geographical Bounding Box Search
 
