@@ -9,17 +9,18 @@ Safari: [JSON formatter extension ](https://github.com/rfletcher/safari-json-for
 
 # The Empty Search
 The most basic form of search API is the empty search, which doesn’t specify any query but simply returns all records:
+http://api.aucklandmuseum.com/search/_search 
 
-http://api.aucklandmuseum.com/search/collectionsonline/_search  
-
-http://api.aucklandmuseum.com/search/cenotaph/_search
-
-For each of these we specify which index we are searching over:
+We could also specify which index we want to search over:
 
 api.aucklandmuseum.com/search/```{index}```/_search
 
 ```collectionsonline``` index to perform searches over all Collections data.  
 ```cenotaph``` index to perform searches over just Cenotaph data.
+
+http://api.aucklandmuseum.com/search/collectionsonline/_search  
+
+http://api.aucklandmuseum.com/search/cenotaph/_search
 
 By default, a search will only return the first 10 results. We learn how to change this [here](https://github.com/amcollections/APIDocs/wiki/API-Search/_edit#pagination)
 
