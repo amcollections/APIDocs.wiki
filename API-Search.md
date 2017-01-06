@@ -1,3 +1,12 @@
+# Json Viewer
+The Auckland Museum API provided responses using the JSON data standard. In order to view the data that the API sends back you will need some way to view data. We recommend you install a JSON viewer for your browser.
+
+
+Chrome: [JSON View extension ](https://chrome.google.com/webstore/detail/json-viewer/gbmdgpbipfallnflgajpaliibnhdgobh)  
+Firefox: [JSON View extension ](https://addons.mozilla.org/en-us/firefox/addon/jsonview/)  
+Safari: [JSON formatter extension ](https://github.com/rfletcher/safari-json-formatter)  
+***  
+
 # The Empty Search
 The most basic form of search API is the empty search, which doesn’t specify any query but simply returns all records:
 
@@ -7,23 +16,46 @@ http://api.aucklandmuseum.com/search/cenotaph/_search
 
 For each of these we specify which index we are searching over:
 
-`search/{index}/_search`
+api.aucklandmuseum.com/search/```{index}```/_search
 
 ```collectionsonline``` index to perform searches over all Collections data.  
 ```cenotaph``` index to perform searches over just Cenotaph data.
 
-By default, a search will return the top 10 results.
+By default, a search will only return the first 10 results. We learn how to change this [here](https://github.com/amcollections/APIDocs/wiki/API-Search/_edit#pagination)
 
 
 
 # Search a keyword
 
 Next, let’s try searching the all text fields for the word "cat". To do this, we’ll use a lightweight search method that is easy to use. This method is often referred to as a query-string search, since we pass the search as a URL query-string parameter.  
-We use the same `_search` endpoint in the path, and we add the query itself in the ```q=``` parameter. 
 
-`http://api.aucklandmuseum.com/search/collectionsonline/_search?q=cat`
+We use the same `_search` endpoint in the path, and we add the query itself in a ```q=``` parameter.   
+
+http://api.aucklandmuseum.com/search/collectionsonline/_search?q=cat
+
+#Decoding the results
+At the top of your results you see that the query was successful - the `hits` section shows the total number of records that matched our search query. Each record is also given a relevance `_score`, which is a measure of how well the document matches the query. By default, results are returned with the most relevant documents first. The `max_score` is the highest `_score` of any document that matches our query.
+
+```json
+  },
+  "hits": {
+    "total": 416,
+    "max_score": 4.5924325,
+    "hits": [
+```
+
+Below this section are the first 10 `hits`
+
+
+
+
+
 
 #Fields available for query-string searches
+Instead of an all text field search we can also specify certain fields in a query string search. If we only wanted to search the description field we would use:
+http://api.aucklandmuseum.com/search/collectionsonline/_search?q=dc_description:dog  
+
+
 
 |field|usage|example|
 |---|---|---|
@@ -267,10 +299,8 @@ The ```geo_distance``` filter draws a circle around the specified location and f
 By default, a search will only return the top 10 results, you can use ```size``` and ```from``` to change how many results you can view.   
 Beware of paging too deep or requesting too many results at once. Results are sorted before being returned and large requests may results in a timeout error.
 
+http://api.aucklandmuseum.com/search/_search?q=dc_description:cat&size=100 
+
+
 
 #Nested Queries
-
-
-
-
-
