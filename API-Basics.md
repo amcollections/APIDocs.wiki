@@ -16,10 +16,10 @@ We could also specify which index we want to search over:
 api.aucklandmuseum.com/search/```{index}```/_search
 
 ```collectionsonline``` index to perform searches over all Collections data.  
-```cenotaph``` index to perform searches over just Cenotaph data.
-
 http://api.aucklandmuseum.com/search/collectionsonline/_search  
-
+  
+  
+```cenotaph``` index to perform searches over just Cenotaph data.
 http://api.aucklandmuseum.com/search/cenotaph/_search
 
 By default, a search will only return the first 10 results. We learn how to change this [here](https://github.com/amcollections/APIDocs/wiki/API-Search/_edit#pagination)
@@ -32,7 +32,16 @@ Next, let’s try searching the all text fields for the word "cat". To do this, 
 
 We use the same `_search` endpoint in the path, and we add the query itself in a ```q=``` parameter.   
 
+api.aucklandmuseum.com/search/_search```?q=```
+
+http://api.aucklandmuseum.com/search/_search?q=cat
+
+or with a specified index
+
+api.aucklandmuseum.com/search/```{index}```/_search```?q=```
+
 http://api.aucklandmuseum.com/search/collectionsonline/_search?q=cat
+
 
 #Decoding the results
 At the top of your results you see that the query was successful - the `hits` section shows the total number of records that matched our search query. Each record is also given a relevance `_score`, which is a measure of how well the document matches the query. By default, results are returned with the most relevant documents first. The `max_score` is the highest `_score` of any document that matches our query.
@@ -46,6 +55,41 @@ At the top of your results you see that the query was successful - the `hits` se
 ```
 
 Below this section are the first 10 `hits`
+
+
+
+#Query string syntax
+
+|syntax|usage|Example|
+|---|---|---|
+|-| Must not be present|asdasd|
+|+| Must be present|asdasd|
+|OR| Contains either search term|asdasd|
+|\*| Any field containing |asdasd|
+|*_missing_*| Field has no value|asdasd|
+|*_exists_*| Field must have a value |asdasd|
+
+#Wildcards and Fuzziness
+
+|syntax|usage|Example|
+|---|---|---|
+|?|replace a single character|asdasd|
+|*|replace zero or more characters|asdasd|
+|~|search for terms that are similar to, but not exactly like our search terms|asdasd|
+
+#Range Searches
+
+
+
+There will be occasions when you will want to remove certain results. Often 
+
+Dont return `people` results
+
+-ecrm_e21_person
+
+Dont return Botany results
+
+-department:Botany
 
 
 
@@ -286,9 +330,6 @@ The ```geo_distance``` filter draws a circle around the specified location and f
 ```
 
 
-
-
-#Wildcard Search
 
 #Errors
 200	search results found  
