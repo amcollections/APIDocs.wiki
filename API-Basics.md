@@ -8,7 +8,7 @@ Safari: [JSON formatter extension ](https://github.com/rfletcher/safari-json-for
 ***  
 
 # The Empty Search
-The most basic form of search API is the empty search, which doesn’t specify any query but simply returns all records:
+The most basic form of search is the empty search, which doesn’t specify any query but simply returns all records:
 http://api.aucklandmuseum.com/search/_search 
 
 We could also specify which index we want to search over:
