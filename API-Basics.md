@@ -8,7 +8,7 @@ Safari: [JSON formatter extension ](https://github.com/rfletcher/safari-json-for
 ***  
 
 # The Empty Search
-The most basic form of search is the empty search, which doesn’t specify any query but simply returns all records:
+The most basic form of search API is the empty search, which doesn’t specify any query but simply returns all records:
 http://api.aucklandmuseum.com/search/_search 
 
 We could also specify which index we want to search over:
@@ -55,8 +55,26 @@ At the top of your results you see that the query was successful - the `hits` se
 ```
 
 Below this section are the first 10 `hits`
+The `index` specifies which index the results is from, the `_type` is the high level categorisation of the object. We have six top categories:
 
 
+|_Type|usage|
+|---|---|
+|ecrm:E20_Biological_Object| Objects from the Natural Science Collection |
+|ecrm:E22_Man-Made_Object|3D Objects from the Human History Collection
+|ecrm:E84_Information_Carrier|2D Objects from the Documentary Heritage Collection
+|am:MilitaryPerson| Online Cenotaph Records - Military records New Zealanders
+|ecrm:E21_Person| Non Cenotaph Person records (Field Collectors, Artists, Creators etc.)
+|am:Corporation| Non-Cenotaph Corporation Records 
+|am:vessel| Ships and transport vessels associated with Cenotaph
+
+```json
+        "_index": "collectionsonline-2016-10-18-1",
+        "_type": "ecrm:E20_Biological_Object",
+        "_id": "http://api.aucklandmuseum.com/id/naturalsciences/object/261552",
+        "_score": 1.0,
+        "_source": {
+```
 
 #Query string syntax
 
@@ -324,6 +342,7 @@ The ```geo_distance``` filter draws a circle around the specified location and f
   }
 }
 ```
+
 
 
 #Errors
