@@ -60,36 +60,31 @@ Below this section are the first 10 `hits`
 
 #Query string syntax
 
-|syntax|usage|Example|
+|syntax|usage|Example|link|
 |---|---|---|
-|-| Must not be present|asdasd|
-|+| Must be present|asdasd|
-|OR| Contains either search term|asdasd|
-|\*| Any field containing |asdasd|
-|*_missing_*| Field has no value|asdasd|
-|*_exists_*| Field must have a value |asdasd|
+|-| Must not be present|Search for ice axe and not Hillary |[http://api.aucklandmuseum.com/search/collectionsonline/_search?q=ice axe -hillary](http://api.aucklandmuseum.com/search/collectionsonline/_search?q=ice%20axe%20-hillary)|
+|+| Must be present|Search for Hillary, Nepal must be present|[http://api.aucklandmuseum.com/search/collectionsonline/_search?q=hillary +nepal](http://api.aucklandmuseum.com/search/collectionsonline/_search?q=hillary%20+nepal)|
+|OR| Contains either search term|Search for both Hillary and Tenzing|[http://api.aucklandmuseum.com/search/collectionsonline/_search?q=hillary or tenzing](http://api.aucklandmuseum.com/search/collectionsonline/_search?q=hillary%20or%20tenzing)
+|*_missing_*| Field has no value|Results missing a Title field|[http://api.aucklandmuseum.com/search/collectionsonline/_search?q=*_missing_*:dc_title](http://api.aucklandmuseum.com/search/collectionsonline/_search?q=_missing_:dc_title)
+|*_exists_*| Field must have a value |Results must contain the language field|[http://api.aucklandmuseum.com/search/collectionsonline/_search?q=*_exists_*:language](http://api.aucklandmuseum.com/search/collectionsonline/_search?q=_exists_:language) 
+
+Due to the number of `Person` records in the system you may wish to add the following to the end of any general queries
+``-type=am_MilitaryPerson -type:ecrm_E21``
+
 
 #Wildcards and Fuzziness
 
 |syntax|usage|Example|
 |---|---|---|
-|?|replace a single character|asdasd|
-|*|replace zero or more characters|asdasd|
-|~|search for terms that are similar to, but not exactly like our search terms|asdasd|
+|?|replace a single character|http://api.aucklandmuseum.com/search/collectionsonline/_search?q=auc?land|
+|*|replace zero or more characters|[http://api.aucklandmuseum.com/search/collectionsonline/_search?q=auck*](http://api.aucklandmuseum.com/search/collectionsonline/_search?q=auck*)|
+|~|search for terms that are similar to, but not exactly like our search terms|[http://api.aucklandmuseum.com/search/collectionsonline/_search?q=aptery~1](http://api.aucklandmuseum.com/search/collectionsonline/_search?q=aptery~1)|
+
+
+
 
 #Range Searches
 
-
-
-There will be occasions when you will want to remove certain results. Often 
-
-Dont return `people` results
-
--ecrm_e21_person
-
-Dont return Botany results
-
--department:Botany
 
 
 
@@ -328,7 +323,6 @@ The ```geo_distance``` filter draws a circle around the specified location and f
   }
 }
 ```
-
 
 
 #Errors
