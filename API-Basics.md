@@ -400,7 +400,8 @@ http://api.aucklandmuseum.com/search/_search?q=dc_description:cat&size=100
 #Apendix
 
 List of Department
-```{
+```
+{
   "size":0, 
   "aggs": {
       "Format": {
@@ -409,7 +410,8 @@ List of Department
     }
   }
 }   
-```
+```  
+
 |Name|
 |---|
 |botany|
