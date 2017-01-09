@@ -147,12 +147,12 @@ http://api.aucklandmuseum.com/search/collectionsonline/_search?q=dc_description:
 |`notes`| Free text additional notes |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=notes:Auckland|
 |`subjectCategory`| Used in the History Collection |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=subjectCategory:war|
 |`subjectStatus`| Library Of Congress Subject Headings used in Documentary Heritage Collections  |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=subjectStatus:Sheep|
-|`collection`|  |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=collection:Melanesian Mission|
+|`collection`|  |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=collection:Melanesian+Mission|
 |`content`| |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=content:|
 |`language`| |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=language:samoan|
 |`keyword`|  |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=keyword:Auckland|
-|`responsibility`|  |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=responsibility:edmund hillary|
-|`copyright`| |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=copyright:CC BY|
+|`responsibility`|  |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=responsibility:edmund+hillary|
+|`copyright`| |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=copyright:CC|
 
 
 # How to find a record if you know the ID.
@@ -174,13 +174,52 @@ eg. http://api.aucklandmuseum.com/id/library/ephemera/13270
 
 # Complex searches
 
-Query-string search is handy for ad hoc searches, but it has limitations. We can use the Elasticsearch Domain-specific language (DSL) to build much more complicated, robust queries. For these searches we will be **post** data to the API. To do this you will require a API Client - software that will allow you interact with our API.
+Query-string search is handy for ad hoc searches, but it has limitations. We can use the Elasticsearch Domain-specific language (DSL) to build much more complicated, robust queries. For these searches we will be **POST** data to the API. To do this you will require a API Client - software that will allow you interact with our API.
 For Chrome you can use [Postman](https://chrome.google.com/webstore/detail/postman/fhbjgbiflinjbdggehcddcbncdddomop?hl=en) or [Advanced REST Client](https://chrome.google.com/webstore/detail/advanced-rest-client/hgmloofddffdnphfgcellkdfbfbjeloo)
 
-We have instructions how to set these up [here](link) 
+We have instructions how to set these up [here](https://github.com/amcollections/APIDocs/wiki/Postman-Set-Up#setting-up-postman-with-auckland-museum-api) 
 
+The search URL remains the same: 
 `http://api.aucklandmuseum.com/search/collectionsonline/_search `
 
+
+The basic all text set up will look like this:
+```
+{
+    "query": {
+        "query_string": {
+            "query": "Cat"
+        }
+    }
+ }
+```
+You can use all the standard search operators in the query:
+
+```
+{
+    "query": {
+        "query_string": {
+            "query": "Cat +dog -kitten"
+        }
+    }
+ }
+```
+
+Lets try searching just the free text field "dc_description" for references to the Victoria Cross. 
+
+```
+{
+    "query" : {
+        "match" : {
+            "dc_description" : "Victoria Cross",
+     
+        }
+    }
+}
+```
+
+
+#Boolean Searches
 ```
 	{  
 	    "query" : {  
@@ -200,21 +239,21 @@ We have instructions how to set these up [here](link)
 	}  
 ```
 
-#Full text search over a multiple field
-Lets try searching just the free text field "dc_description" for references to the Victoria Cross. 
-
 ```
 {
-    "query" : {
-        "match" : {
-            "dc_description" : "Victoria Cross",
-     
-        }
+  "query": {
+    "bool": {
+      "should": [
+        { "match": { "am_documentNotes":  "Vol1" }},
+        { "match": { "am_embarkationBody.rdf_value": "6th*"   }}
+      ]
     }
+  }
 }
 ```
 
 
+#Selecting a list of records
 
 If you have a list of known records.
 
@@ -235,18 +274,7 @@ http://api.aucklandmuseum.com/search/collectionsonline/_search
 
 Boolean Searches.
 
-```
-{
-  "query": {
-    "bool": {
-      "should": [
-        { "match": { "am_documentNotes":  "Vol1" }},
-        { "match": { "am_embarkationBody.rdf_value": "6th*"   }}
-      ]
-    }
-  }
-}
-```
+
 
 ```
 {
@@ -264,7 +292,7 @@ Boolean Searches.
 
 # Faceted Search
 Elasticsearch has functionality called aggregations, which allow you to generate sophisticated analytics over the data.
-Agrregations can be run over all the available fields. We are setting the `size`to zero. We don’t care about the search results themselves and returning zero hits speeds up the query.
+Agrregations can be run over all the available fields. We are setting the `size`to zero as we don’t need the actual search results we just want the summary. Returning zero hits will also speeds up the query.
 
 ```
 {
@@ -294,7 +322,7 @@ Or the most common surname:
 {
    "size" : 0,
    "aggs": {
-      "sales": {
+      "LastModified": {
          "date_histogram": {
             "field": "lastModifiedOn",
             "interval": "day", 
@@ -304,11 +332,7 @@ Or the most common surname:
    }
 }
 ```
-
-
-#Nested Fields 
-
-#Facets over a Date Field
+#Nested Fields
 
 ```
 {
