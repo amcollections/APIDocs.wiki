@@ -1,5 +1,5 @@
 # Json Viewer
-The Auckland Museum API provided responses using the JSON data standard. In order to view the data that the API sends back you will need some way to view data. We recommend you install a JSON viewer for your browser.
+The Auckland Museum API provided responses using the JSON data standard. In order to view the data that the API sends back you will need some way to view JSON data. We recommend you install a JSON viewer for your browser.
 
 
 Chrome: [JSON View extension ](https://chrome.google.com/webstore/detail/json-viewer/gbmdgpbipfallnflgajpaliibnhdgobh)  
