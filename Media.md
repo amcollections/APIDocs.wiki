@@ -18,6 +18,6 @@ The following table summarises the renderings available for the various media rd
 
 Getting the image with the URI and a rendering is simple. Just use the URI along with an appropriate value for the query parameter rendering and an appropriate Accept header:
 
-http://api.aucklandmuseum.com/id/media/v/232518?rendering=original.jpg
+http://api.aucklandmuseum.com/id/media/v/232518?rendering=preview.jpg
 
-The response is the thumbnail version of the original image with content type image/jpeg.
+The response is the preview version of the original image with content type image/jpeg.
