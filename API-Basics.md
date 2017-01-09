@@ -55,8 +55,14 @@ At the top of your results you see that the query was successful - the `hits` se
 ```
 
 Below this section are the first 10 `hits`
-The `index` specifies which index the results is from, the `_type` is the high level categorisation of the object. We have six top categories:
-
+```json
+        "_index": "collectionsonline-2016-10-18-1",
+        "_type": "ecrm:E20_Biological_Object",
+        "_id": "http://api.aucklandmuseum.com/id/naturalsciences/object/261552",
+        "_score": 1.0,
+        "_source": {
+```
+The `index` specifies which index the results is from, the `_type` is the high level categorisation of the object. We have six top categories:  
 
 |_Type|usage|
 |---|---|
@@ -68,13 +74,8 @@ The `index` specifies which index the results is from, the `_type` is the high l
 |am:Corporation| Non-Cenotaph Corporation Records 
 |am:vessel| Ships and transport vessels associated with Cenotaph
 
-```json
-        "_index": "collectionsonline-2016-10-18-1",
-        "_type": "ecrm:E20_Biological_Object",
-        "_id": "http://api.aucklandmuseum.com/id/naturalsciences/object/261552",
-        "_score": 1.0,
-        "_source": {
-```
+The `_id` is the unique reference for the object - you can following these links to view the full  record page. http://api.aucklandmuseum.com/id/naturalsciences/object/261552 
+
 
 #Query string syntax
 
@@ -102,15 +103,26 @@ Due to the number of `Person` records in the system you may wish to add the foll
 
 
 
-#Range Searches
+#Simple Range Searches
+Inclusive ranges are specified with square brackets [min TO max] 
+`dc_date:[2012-01-01 TO 2012-12-31]`
+
+[http://api.aucklandmuseum.com/search/collectionsonline/_search?q=dc_date:[1950-01-01 TO 2012-01-01]](http://api.aucklandmuseum.com/search/collectionsonline/_search?q=dc_date:[1950-01-01%20TO%202012-01-01])
+
+
+#Boosting
+We can use the boost operator `^` to make one term more relevant than another.
+In this example we want all vases, but we are partially interested in vases with flowers on them 
+
+[http://api.aucklandmuseum.com/search/collectionsonline/_search?q=dc_title:vase +flower^2](http://api.aucklandmuseum.com/search/collectionsonline/_search?q=dc_title:vase%20flower^2)
+
+The default boost value is 1, but can be any positive floating point number. Boosts between 0 and 1 reduce relevance.
+
+Boosts can also be applied to phrases or to groups
 
 
 
-
-
-
-
-#Fields available for query-string searches
+#Fields available for query-string searches 
 Instead of an all text field search we can also specify certain fields in a query string search. If we only wanted to search the description field we would use:
 http://api.aucklandmuseum.com/search/collectionsonline/_search?q=dc_description:dog  
 
@@ -118,18 +130,18 @@ http://api.aucklandmuseum.com/search/collectionsonline/_search?q=dc_description:
 
 |field|usage|example|
 |---|---|---|
-|`dc_contributor`| |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=dc_contributor:Robin+Morrison| 
+|`dc_contributor`|The person associated with the record. This could be the field collector, author, creator or classifier. |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=dc_contributor:Robin+Morrison| 
 |`dc_date`| Searches the Text date fields - for complex date searches see below |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=dc_date:1985|
-|`dc_description`| |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=dc_description:dog| 
+|`dc_description`|The free text description of the object |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=dc_description:dog| 
 |`dc_identifier`| If you know the museums identification number for the object |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=dc_identifier:2008.30.1|
-|`dc_format`|  |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=dc_format:film|
-|`dc_place`|  |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=dc_place:auckland|
-|`dc_title`|  |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=dc_title:ice axe|
-|`department`|  |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=department:Botany|
+|`dc_format`|Used in Documentary Heritage to show the file format or physical medium of the object|http://api.aucklandmuseum.com/search/collectionsonline/_search?q=dc_format:film|
+|`dc_place`| Concatenation of all places data (place made, place found, place acquired, place published, place associated  place captured) |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=dc_place:auckland|
+|`dc_title`| The name given to the record. |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=dc_title:ice axe|
+|`department`| The Collection area responsible for the record. |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=department:Botany|
 |`culturalOrigin`|  |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=culturalOrigin:samoan|
 |`documentType`| |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=documentType:serial| 
 |`gender`| Used in Person dataset and Natural Science Specimens |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=gender:male|
-|`geoSubject`|  |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=geoSubject:Hawke's Bay|
+|`geoSubject`| The geographic subject heading associated with the object  |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=geoSubject:Hawke's Bay|
 |`kindOfSpecimen`|  |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=kindOfSpecimen:bones|
 |`localityDescription`|  |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=localityDescription:browns bay|
 |`notes`| Free text additional notes |http://api.aucklandmuseum.com/search/collectionsonline/_search?q=notes:Auckland|
