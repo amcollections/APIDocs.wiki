@@ -84,8 +84,8 @@ The `_id` is the unique reference for the object - you can following these links
 |-| Must not be present|Search for ice axe and not Hillary |[http://api.aucklandmuseum.com/search/collectionsonline/_search?q=ice axe -hillary](http://api.aucklandmuseum.com/search/collectionsonline/_search?q=ice%20axe%20-hillary)|
 |+| Must be present|Search for Hillary, Nepal must be present|[http://api.aucklandmuseum.com/search/collectionsonline/_search?q=hillary +nepal](http://api.aucklandmuseum.com/search/collectionsonline/_search?q=hillary%20+nepal)|
 |OR| Contains either search term|Search for both Hillary and Tenzing|[http://api.aucklandmuseum.com/search/collectionsonline/_search?q=hillary or tenzing](http://api.aucklandmuseum.com/search/collectionsonline/_search?q=hillary%20or%20tenzing)
-|*_missing_*| Field has no value|Results missing a Title field|[http://api.aucklandmuseum.com/search/collectionsonline/_search?q=*_missing_*:dc_title](http://api.aucklandmuseum.com/search/collectionsonline/_search?q=_missing_:dc_title)
-|*_exists_*| Field must have a value |Results must contain the language field|[http://api.aucklandmuseum.com/search/collectionsonline/_search?q=*_exists_*:language](http://api.aucklandmuseum.com/search/collectionsonline/_search?q=_exists_:language) 
+|\_missing\_| Field has no value|Results missing a Title field|[http://api.aucklandmuseum.com/search/collectionsonline/\_search?q=\_missing\_:dc_title](http://api.aucklandmuseum.com/search/collectionsonline/_search?q=_missing_:dc_title)
+|\_exists\_| Field must have a value |Results must contain the language field|[http://api.aucklandmuseum.com/search/collectionsonline/\_search?q=\_exists\_:language](http://api.aucklandmuseum.com/search/collectionsonline/_search?q=_exists_:language) 
 
 Due to the number of `Person` records in the system you may wish to add the following to the end of any general queries:
   
@@ -170,23 +170,14 @@ eg. http://api.aucklandmuseum.com/id/library/ephemera/13270
 	library/ephemera/{ID} 
 ```
 
-#Full text search over a multiple field
-Lets try searching just the free text field "dc_description" for references to the Victoria Cross. 
 
-```
-{
-    "query" : {
-        "match" : {
-            "dc_description" : "Victoria Cross",
-     
-        }
-    }
-}
-```
 
 # Complex searches
 
-Query-string search is handy for ad hoc searches, but it has limitations. We can use the Elasticsearch Domain-specific language (DSL) to build much more complicated, robust queries.
+Query-string search is handy for ad hoc searches, but it has limitations. We can use the Elasticsearch Domain-specific language (DSL) to build much more complicated, robust queries. For these searches we will be **post** data to the API. To do this you will require a API Client - software that will allow you interact with our API.
+For Chrome you can use [Postman](https://chrome.google.com/webstore/detail/postman/fhbjgbiflinjbdggehcddcbncdddomop?hl=en) or [Advanced REST Client](https://chrome.google.com/webstore/detail/advanced-rest-client/hgmloofddffdnphfgcellkdfbfbjeloo)
+
+We have instructions how to set these up [here](link) 
 
 `http://api.aucklandmuseum.com/search/collectionsonline/_search `
 
@@ -209,7 +200,19 @@ Query-string search is handy for ad hoc searches, but it has limitations. We can
 	}  
 ```
 
+#Full text search over a multiple field
+Lets try searching just the free text field "dc_description" for references to the Victoria Cross. 
 
+```
+{
+    "query" : {
+        "match" : {
+            "dc_description" : "Victoria Cross",
+     
+        }
+    }
+}
+```
 
 
 
@@ -230,7 +233,7 @@ http://api.aucklandmuseum.com/search/collectionsonline/_search
 }
 ```
 
-Matching Fields 
+Boolean Searches.
 
 ```
 {
@@ -303,7 +306,7 @@ Or the most common surname:
 ```
 
 
-#Searching for date range
+#Nested Fields 
 
 #Facets over a Date Field
 
@@ -370,5 +373,39 @@ Beware of paging too deep or requesting too many results at once. Results are so
 http://api.aucklandmuseum.com/search/_search?q=dc_description:cat&size=100 
 
 
+#Apendix
 
-#Nested Queries
+List of Department
+```{
+  "size":0, 
+  "aggs": {
+      "Format": {
+      "terms": { "field": "department",
+      "size":50}
+    }
+  }
+}   
+```
+|Name|
+|---|
+|botany|
+|entomology|
+|photography|
+|marine|
+|publication|
+|ethnology|
+|pacific|
+|history|
+|applied arts|
+|land vertebrates|
+|ephemera|
+|archaeology|
+|birds|
+|geology|
+|manuscripts|
+|world ethnology|
+|amphibians|
+|maori ethnology|
+|paintings|
+
+
